@@ -23,10 +23,11 @@ public class ConsumerApplication {
     @KafkaListener(topics = TOPIC)
     public void consume(String message) throws InterruptedException {
             System.out.println(" Consumer received: " + message);
-            Thread.sleep(5000);
+            Thread.sleep(4000);
             String processedMessage = message + " | processed by Consumer";
             kafkaTemplate.send(TOPIC, processedMessage);
             System.out.println(" Consumer sent back to same topic");
+            Thread.sleep(4000);
 
 
     }
